@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Site Aprimorado</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ======== VARIÁVEIS CSS ======== */
+    :root {
+      --primary-color: #0078ff;
+      --primary-dark: #005fcc;
+      --secondary-color: #6c63ff;
+      --text-color: #333;
+      --text-light: #777;
+      --bg-color: #f4f4f4;
+      --card-bg: #fff;
+      --header-bg: linear-gradient(135deg, #0078ff 0%, #6c63ff 100%);
+      --shadow: 0 5px 15px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+
+    .dark-mode {
+      --primary-color: #4dabf7;
+      --primary-dark: #339af0;
+      --secondary-color: #9775fa;
+      --text-color: #f1f3f5;
+      --text-light: #adb5bd;
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --header-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      --shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* ======== ESTILO GERAL ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+
+    /* ======== CABEÇALHO ======== */
+    header {
+      background: var(--header-bg);
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    /* ======== CONTROLE DE MODO ESCURO ======== */
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(30deg);
+    }
+
+    /* ======== SEÇÃO PRINCIPAL ======== */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      transition: var(--transition);
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--secondary-color);
+      border-radius: 3px;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      color: var(--text-light);
+    }
+
+    /* ======== LISTA DE PROJETOS ======== */
+    .projects-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .projects-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      position: relative;
+      padding-left: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .projects-list li:last-child {
+      border-bottom: none;
+    }
+
+    .projects-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+    }
+
+    .projects-list li:hover {
+      transform: translateX(5px);
+      color: var(--primary-color);
+    }
+
+    /* ======== BOTÃO ======== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 120, 255, 0.3);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 120, 255, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    /* ======== FORMULÁRIO DE CONTATO ======== */
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--card-bg);
+      color: var(--text-color);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.1);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ======== RODAPÉ ======== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--header-bg);
+      color: #fff;
+      margin-top: 3rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    /* ======== ANIMAÇÕES ======== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    section:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    section:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    /* ======== RESPONSIVIDADE ======== */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      header p {
+        font-size: 1rem;
+      }
+
+      main {
+        margin: 1rem auto;
+        padding: 0 1rem;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+    </button>
+    <h1>Bem-vindo ao Meu Site!</h1>
+    <p>Um exemplo aprimorado com HTML, CSS e JavaScript</p>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2><i class="fas fa-user"></i> Sobre mim</h2>
+      <p>Olá! Eu sou um desenvolvedor apaixonado por criar sites bonitos e funcionais. Tenho experiência em HTML, CSS, JavaScript e frameworks modernos como React e Vue.js.</p>
+      <p>Meu objetivo é criar experiências digitais que não apenas impressionam visualmente, mas também oferecem uma usabilidade excepcional.</p>
+      <a href="#" class="btn"><i class="fas fa-arrow-right"></i> Saiba mais</a>
+    </section>
+
+    <section id="projects">
+      <h2><i class="fas fa-code"></i> Projetos</h2>
+      <p>Confira alguns dos meus trabalhos recentes:</p>
+      <ul class="projects-list">
+        <li>Landing page para empresa X</li>
+        <li>Blog pessoal com sistema de comentários</li>
+        <li>Portfólio interativo com animações</li>
+        <li>E-commerce com carrinho de compras</li>
+        <li>Aplicativo de tarefas com React</li>
+      </ul>
+      <button class="btn btn-outline" style="margin-top: 1rem;">
+        <i class="fas fa-external-link-alt"></i> Ver todos os projetos
+      </button>
+    </section>
+
+    <section id="contact">
+      <h2><i class="fas fa-envelope"></i> Entre em Contato</h2>
+      <p>Tem um projeto em mente? Vamos conversar!</p>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Nome</label>
+          <input type="text" id="name" placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group full-width">
+          <label for="subject">Assunto</label>
+          <input type="text" id="subject" placeholder="Assunto da mensagem">
+        </div>
+        <div class="form-group full-width">
+          <label for="message">Mensagem</label>
+          <textarea id="message" placeholder="Descreva seu projeto ou dúvida..."></textarea>
+        </div>
+        <div class="form-group full-width">
+          <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Enviar Mensagem</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>© 2025 Meu Site. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Controle do modo escuro
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+    
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      
+      if (document.body.classList.contains('dark-mode')) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      } else {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      }
+    });
+
+    // Animação de envio do formulário
+    const contactForm = document.querySelector('.contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+      submitBtn.disabled = true;
+      
+      // Simulação de envio
+      setTimeout(() => {
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Mensagem Enviada!';
+        submitBtn.style.background = '#28a745';
+        
+        setTimeout(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          submitBtn.style.background = '';
+          contactForm.reset();
+        }, 2000);
+      }, 1500);
+    });
+
+    // Efeito de digitação no título
+    const title = document.querySelector('header h1');
+    const originalTitle = title.textContent;
+    title.textContent = '';
+    
+    let i = 0;
+    const typeWriter = () => {
+      if (i < originalTitle.length) {
+        title.textContent += originalTitle.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    };
+    
+    // Inicia a animação após um breve delay
+    setTimeout(typeWriter, 500);
+  </script>
+
+</body>
+</html>
